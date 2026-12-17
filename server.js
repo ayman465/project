@@ -1,4 +1,3 @@
-
 import express from "express";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
@@ -154,9 +153,24 @@ app.all("/mcp", async (req, res) => {
   }
 });
 
+app.get("/test-kraken", async (req, res) => {
+  try {
+    const data = await kraken("/tickers");
+    res.json({
+      status: "success",
+      tickerCount: data.tickers ? data.tickers.length : 0,
+      sample: data.tickers ? data.tickers.slice(0, 2) : data
+    });
+  } catch (error) {
+    res.status(500).json({
+      status: "error",
+      message: error.message
+    });
+  }
+});
+
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Kraken Futures MCP listening on ${PORT}`);
 });
-
