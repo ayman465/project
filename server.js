@@ -127,6 +127,25 @@ app.get("/", (req, res) => {
   res.json({ status: "online", service: "Kraken Futures MCP" });
 });
 
+app.get("/test-orderbook", async (req, res) => {
+  try {
+    const data = await kraken("/orderbook", {
+      symbol: "PF_RENDERUSD"
+    });
+
+    res.json({
+      status: "success",
+      symbol: "PF_RENDERUSD",
+      data
+    });
+  } catch (error) {
+    res.status(500).json({
+      status: "error",
+      message: error.message
+    });
+  }
+});
+
 app.all("/mcp", async (req, res) => {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "POST required" });
