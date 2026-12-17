@@ -165,6 +165,23 @@ app.get("/test-funding", async (req, res) => {
   }
 });
 
+app.get("/test-instruments", async (req, res) => {
+  try {
+    const data = await kraken("/instruments");
+
+    res.json({
+      status: "success",
+      instrumentCount: data.instruments ? data.instruments.length : 0,
+      sample: data.instruments ? data.instruments.slice(0, 2) : data
+    });
+  } catch (error) {
+    res.status(500).json({
+      status: "error",
+      message: error.message
+    });
+  }
+});
+
 app.all("/mcp", async (req, res) => {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "POST required" });
